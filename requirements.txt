@@ -1,0 +1,13 @@
+flask
+flask-cors
+werkzeug
+pandas
+nltk
+scikit-learn
+joblib
+transformers
+torch
+torchvision
+opencv-python
+vaderSentiment
+Pillow
