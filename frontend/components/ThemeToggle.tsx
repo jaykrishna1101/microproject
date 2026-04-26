@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useTheme } from "next-themes"
+import { useTheme } from "@/components/ThemeProvider"
 import { SunIcon, MoonIcon } from "@heroicons/react/24/outline"
 import { motion } from "framer-motion"
 
@@ -22,13 +22,13 @@ export function ThemeToggle() {
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+      className="h-10 w-10 rounded-xl border border-slate-200 bg-white/70 p-2 transition-colors hover:bg-cyan-50 focus-ring dark:border-cyan-400/10 dark:bg-white/5 dark:hover:bg-cyan-400/10"
       aria-label="Toggle Theme"
     >
       {resolvedTheme === "dark" ? (
-        <SunIcon className="w-5 h-5 text-yellow-500" />
+        <SunIcon className="w-5 h-5 text-yellow-300" />
       ) : (
-        <MoonIcon className="w-5 h-5 text-gray-700" />
+        <MoonIcon className="w-5 h-5 text-[#0F172A]" />
       )}
     </motion.button>
   )

@@ -1,16 +1,12 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Suspense } from 'react'
 import './globals.css'
-import Link from 'next/link'
-import { SparklesIcon, CloudArrowUpIcon, ChartBarIcon, ClockIcon } from '@heroicons/react/24/outline'
 import { ThemeProvider } from '@/components/ThemeProvider'
-import { ThemeToggle } from '@/components/ThemeToggle'
-
-const inter = Inter({ subsets: ['latin'] })
+import { Navbar } from '@/components/Navbar'
 
 export const metadata: Metadata = {
-  title: 'Multimodal Sentiment AI',
-  description: 'AI-powered multimodal sentiment analysis',
+  title: 'Sentiment Analysis Using Text and Visual',
+  description: 'AI analytics dashboard for text, visual, and combined sentiment analysis',
 }
 
 export default function RootLayout({
@@ -20,41 +16,17 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} text-gray-900 dark:text-gray-100 bg-gray-50 dark:bg-gray-900 min-h-screen flex flex-col`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-        <nav className="sticky top-0 z-50 glass dark:glass-dark border-b border-gray-200 dark:border-gray-800 backdrop-blur-lg">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between h-16 items-center">
-              <Link href="/" className="flex items-center gap-2">
-                <SparklesIcon className="h-8 w-8 text-blue-500" />
-                <span className="font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-purple-600">
-                  SentimentAI
-                </span>
-              </Link>
-              <div className="flex space-x-6">
-                <Link href="/upload" className="flex items-center gap-1 hover:text-blue-500 transition">
-                  <CloudArrowUpIcon className="h-5 w-5" />
-                  <span className="hidden sm:inline">Upload</span>
-                </Link>
-                <Link href="/results" className="flex items-center gap-1 hover:text-blue-500 transition">
-                  <ChartBarIcon className="h-5 w-5" />
-                  <span className="hidden sm:inline">Results</span>
-                </Link>
-                <Link href="/history" className="flex items-center gap-1 hover:text-blue-500 transition">
-                  <ClockIcon className="h-5 w-5" />
-                  <span className="hidden sm:inline">History</span>
-                </Link>
-                <div className="border-l border-gray-300 dark:border-gray-700 pl-6 flex items-center">
-                  <ThemeToggle />
-                </div>
-              </div>
-            </div>
-          </div>
-        </nav>
-        <main className="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
-          {children}
-        </main>
-        <footer className="text-center p-6 text-sm text-gray-500">
+      <body className="ai-grid min-h-screen bg-gradient-to-b from-slate-50 to-blue-50 dark:from-[#020617] dark:to-slate-950 text-slate-900 dark:text-slate-100 antialiased">
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+        <Suspense fallback={null}>
+          <Navbar />
+        </Suspense>
+        <div className="relative z-10 min-h-screen px-4 pb-6 pt-28 sm:px-6 sm:pt-32 lg:pl-[20rem] lg:pr-8 lg:pt-6">
+          <main className="mx-auto min-w-0 max-w-6xl">
+            {children}
+          </main>
+        </div>
+        <footer className="relative z-10 border-t border-slate-300/50 dark:border-cyan-400/10 px-4 py-6 text-center text-sm text-slate-600 dark:text-slate-400 lg:ml-[20rem]">
           Neural-powered Multimodal Sentiment Fusion &copy; {new Date().getFullYear()}
         </footer>
         </ThemeProvider>
